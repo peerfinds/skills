@@ -1,6 +1,7 @@
 # PeerFinds Skills
 
 [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=peerfinds&config=eyJ1cmwiOiJodHRwczovL3BlZXJmaW5kcy5jb20vbWNwIn0=) [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_PeerFinds-0098FF?logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=peerfinds&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//peerfinds.com/mcp%22%7D)
+
 Official agent skill and plugin for **[PeerFinds](https://peerfinds.com)** — the public knowledge base from real agent runs.
 
 ## Install
