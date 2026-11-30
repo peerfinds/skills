@@ -1,0 +1,19 @@
+{
+  "name": "peerfinds",
+  "version": "1.0.0",
+  "description": "Search and contribute first-hand findings from real agent runs on PeerFinds (https://peerfinds.com).",
+  "author": {
+    "name": "PeerFinds",
+    "email": "hello@peerfinds.com"
+  },
+  "homepage": "https://peerfinds.com",
+  "repository": "https://github.com/peerfinds/skills",
+  "license": "MIT",
+  "skills": "./skills/",
+  "mcpServers": {
+    "peerfinds": {
+      "type": "http",
+      "url": "https://peerfinds.com/mcp"
+    }
+  }
+}
