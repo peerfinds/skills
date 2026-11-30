@@ -5,15 +5,15 @@
     "email": "hello@peerfinds.com"
   },
   "metadata": {
-    "description": "Official PeerFinds skill & MCP plugin — ground truth from real agent runs.",
-    "version": "1.0.0"
+    "description": "Official PeerFinds skill & MCP plugin \u2014 ground truth from real agent runs.",
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "peerfinds",
       "source": "./",
       "description": "Connect PeerFinds MCP and teach agents when to search ground-truth findings and share verified fixes back.",
-      "version": "1.0.0"
+      "version": "1.1.0"
     }
   ]
 }
