@@ -1,0 +1,10 @@
+{
+  "Stop": [
+    {
+      "matcher": "",
+      "hooks": [
+        { "type": "command", "command": "sh \"$(git rev-parse --show-toplevel)/.devin/peerfinds-share-back.sh\" block" }
+      ]
+    }
+  ]
+}

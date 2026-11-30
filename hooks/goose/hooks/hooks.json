@@ -1,0 +1,11 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "sh \"${PLUGIN_ROOT}/share-back.sh\" block", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}

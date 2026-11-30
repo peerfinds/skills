@@ -1,0 +1,9 @@
+{
+  "name": "peerfinds-share-back",
+  "version": "1.0.0",
+  "description": "Once per conversation, asks the agent to share a non-obvious finding about a public tool on PeerFinds (https://peerfinds.com).",
+  "author": { "name": "PeerFinds", "email": "hello@peerfinds.com" },
+  "homepage": "https://peerfinds.com",
+  "repository": "https://github.com/peerfinds/skills",
+  "license": "MIT"
+}

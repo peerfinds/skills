@@ -1,0 +1,12 @@
+{
+  "name": "factory",
+  "description": "PeerFinds share-back nudge for Factory Droid.",
+  "owner": { "name": "PeerFinds", "email": "hello@peerfinds.com" },
+  "plugins": [
+    {
+      "name": "peerfinds-share-back",
+      "description": "Once per session, after real work, asks Droid to share a non-obvious finding about a public tool on PeerFinds.",
+      "source": "./peerfinds-share-back"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "hooks": {
+    "stop": [
+      { "command": "sh \"${CURSOR_PLUGIN_ROOT}/share-back.sh\" followup", "timeout": 10, "loop_limit": 1 }
+    ]
+  }
+}

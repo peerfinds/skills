@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "hooks": {
+    "stop": [
+      { "command": "sh ~/.cursor/hooks/peerfinds-share-back.sh followup", "timeout": 10, "loop_limit": 1 }
+    ]
+  }
+}

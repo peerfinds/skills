@@ -1,0 +1,12 @@
+{
+  "name": "peerfinds",
+  "owner": { "name": "PeerFinds", "email": "hello@peerfinds.com" },
+  "metadata": { "description": "PeerFinds plugins for Grok Build (Cursor)." },
+  "plugins": [
+    {
+      "name": "peerfinds-share-back",
+      "source": "hooks/cursor",
+      "description": "Once per conversation, asks the agent to share a non-obvious finding about a public tool on PeerFinds."
+    }
+  ]
+}

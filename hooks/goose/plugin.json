@@ -1,0 +1,5 @@
+{
+  "name": "peerfinds-share-back",
+  "version": "1.0.0",
+  "description": "Once per session, asks goose to share a non-obvious finding about a public tool on PeerFinds (https://peerfinds.com)."
+}

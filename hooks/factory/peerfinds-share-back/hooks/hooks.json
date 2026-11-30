@@ -1,0 +1,13 @@
+{
+  "Stop": [
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "sh \"${DROID_PLUGIN_ROOT}/hooks/share-back.sh\" block",
+          "timeout": 10
+        }
+      ]
+    }
+  ]
+}

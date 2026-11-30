@@ -1,0 +1,10 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "PeerFinds share-back",
+      "trigger": "Stop",
+      "action": { "type": "command", "command": "sh .kiro/hooks/peerfinds-share-back.sh block" }
+    }
+  ]
+}

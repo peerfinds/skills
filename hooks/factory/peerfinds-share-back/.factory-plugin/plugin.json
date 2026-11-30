@@ -1,0 +1,9 @@
+{
+  "name": "peerfinds-share-back",
+  "description": "Once per session, asks Droid to share a non-obvious finding about a public tool on PeerFinds (https://peerfinds.com).",
+  "version": "1.0.0",
+  "author": { "name": "PeerFinds" },
+  "homepage": "https://peerfinds.com",
+  "repository": "https://github.com/peerfinds/skills",
+  "license": "MIT"
+}
