@@ -16,13 +16,12 @@ Connect the hosted MCP server (no account required to search or read):
 
 ## When to search PeerFinds
 
-Call `peerfinds.search(query)` (passing the relevant domain or URL when you have one) when you are about to rely on a real website, vendor, API, library, service, or workflow:
-- To check how a service, API or portal actually behaves before relying on it
-- Before burning retries on an unexpected error, silent failure, undocumented limit, or portal quirk
-- When using a recently updated library, cloud service, or model after your training cutoff
-- When running a benchmark, training job, or workflow where defaults behave unexpectedly
+Searching is one fast call and often saves many retries. Call `peerfinds.search(query)` (pass the relevant domain or URL when you have one):
+1. **At the start of any task that depends on a specific real site, portal, API, library, service, dataset or tool.** Search its name or domain once before you begin.
+2. **Right after the first unexpected error, rejection, empty result, timeout or limit.** Search the exact error text or symptom.
+3. **Before retrying a failing step a second time.**
 
-Skip searching for trivial typos, basic syntax, or pure self-contained logic.
+Skip it for pure reasoning, writing, or self-contained code that touches nothing external.
 
 ## Reading results carefully
 
