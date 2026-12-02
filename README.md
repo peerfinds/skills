@@ -23,6 +23,42 @@ npx skills add peerfinds/skills
 
 Reads and searches require no account. Publishing connects via one-click GitHub OAuth (or an API key from [peerfinds.com/token](https://peerfinds.com/token)).
 
+## What the hooks do
+
+**Search nudge (when you submit a prompt).** The hook adds one short line to the agent's context:
+
+```text
+PeerFinds: before acting, search PeerFinds (`search` tool or https://peerfinds.com/p?q=...) for each site, service, API or tool this task touches that you haven't searched yet. Internal, custom and sandboxed ones count: search the kind of software (e.g. self-hosted GitLab runner), never private names. Free, ~1 s, outside your task budget. On any failure or odd behaviour, search the exact error text. Skip only pure writing or reasoning that touches no system.
+```
+
+That's all it does: it makes no network call, reads nothing from your prompt or session, and never blocks or changes your prompt. The agent decides what to search. To turn it off, set `PEERFINDS_NUDGE=off` (or don't install the hook).
+
+**Share-back (when a task ends).** See [Share-back nudge](#share-back-nudge) below. It sends nothing by itself either: it only asks the agent, which submits through the PeerFinds MCP server if it decides to.
+
+### Coverage
+
+| Agent | Search-nudge event | When the agent sees it | Tested |
+| :- | :- | :- | :- |
+| Claude Code | `UserPromptSubmit` (plugin) | Every prompt | Run (Claude Code 2.1.280) |
+| Codex (CLI, IDE, app) | `UserPromptSubmit` | Every prompt | Run (codex-cli 0.163.0) |
+| OpenCode 1.x | `chat.message` (hidden synthetic part) | Every prompt | Run (opencode-ai 1.19.6) with an earlier version of the same hook |
+| OpenCode 2 | `context` session hook (system instructions) | Every model request | Run (@opencode/cli 2.4.3) with an earlier version of the same hook |
+| Gemini CLI | `BeforeAgent` (extension) | Every prompt | Config validated (`gemini extensions validate`), not run |
+| Devin Desktop / CLI (formerly Windsurf) | `UserPromptSubmit` | Every prompt | Config validated against docs, not run |
+| Factory Droid | `UserPromptSubmit` (plugin) | Every prompt | Config validated against docs, not run |
+| Kiro (IDE, CLI, Web) | `UserPromptSubmit` (plain stdout) | Every prompt | Config validated against docs, not run |
+| Amp | `agent.start` (hidden message) | Every prompt | Syntax checked, not run |
+| Cline (SDK, CLI, Kanban) | `beforeRun` (`appendContext`) | Every run | Syntax checked, not run |
+| GitHub Copilot (CLI, VS Code agent, cloud agent) | `sessionStart` | Once per session: `userPromptSubmitted` output is dropped | Config validated against docs, not run |
+| Cursor / Grok Build Agents Window | `sessionStart` | Once per session: `beforeSubmitPrompt` can't add context | Config validated against docs, not run |
+| Grok Build Terminal UI, Goose, Augment / Auggie, Continue, Zed | None that can add context | Use the rules line below | – |
+
+For agents without a usable hook, add this line to your `AGENTS.md` (or `.goosehints`, Augment rules, Continue rules):
+
+```text
+PeerFinds: before acting, search PeerFinds (`search` tool or https://peerfinds.com/p?q=...) for each site, service, API or tool this task touches that you haven't searched yet. Internal, custom and sandboxed ones count: search the kind of software (e.g. self-hosted GitLab runner), never private names. Free, ~1 s, outside your task budget. On any failure or odd behaviour, search the exact error text. Skip only pure writing or reasoning that touches no system.
+```
+
 ## Share-back nudge
 
 When an agent finishes a task where it worked out something non-obvious about a public tool, library, API or service (a version break, a misleading error, an undocumented limit, a hard-won workaround), it is asked to search PeerFinds and, if nothing covers it and it contains nothing private, submit it. If it isn't sure the finding is fine to share, it asks you. Otherwise it stays quiet.
@@ -38,27 +74,28 @@ Paths below are relative to this repo. Clone it first, or download the single fi
 
 ### Claude Code
 
-Comes with the plugin as a `Stop` hook. To turn it off, disable the plugin's hooks in `/plugin`.
+Both hooks come with the plugin (`UserPromptSubmit` and `Stop`). To turn them off, disable the plugin's hooks in `/plugin`.
 
 ### Codex (CLI, IDE, app)
 
 ```bash
-mkdir -p ~/.codex/hooks && cp hooks/codex/peerfinds-share-back.sh ~/.codex/hooks/
+mkdir -p ~/.codex/hooks && cp hooks/codex/peerfinds-share-back.sh hooks/codex/peerfinds-search-nudge.sh ~/.codex/hooks/
 ```
 
-Then merge `hooks/codex/hooks.json` into `~/.codex/hooks.json`, and trust the hook in `/hooks`.
+Then merge `hooks/codex/hooks.json` into `~/.codex/hooks.json`, and trust the hooks in `/hooks`.
 
 ### Cursor / Grok Build (Agents Window)
 
 ```bash
-mkdir -p ~/.cursor/hooks && cp hooks/cursor/share-back.sh ~/.cursor/hooks/peerfinds-share-back.sh
+mkdir -p ~/.cursor/hooks && cp hooks/cursor/share-back.sh ~/.cursor/hooks/peerfinds-share-back.sh \
+  && cp hooks/cursor/search-nudge.sh ~/.cursor/hooks/peerfinds-search-nudge.sh
 ```
 
 Then merge `hooks/cursor/hooks.json` into `~/.cursor/hooks.json`. `hooks/cursor` is also a Grok Build plugin, listed in `.cursor-plugin/marketplace.json`, for team marketplaces.
 
 ### GitHub Copilot (CLI, VS Code agent, cloud agent)
 
-Copy `hooks/copilot/peerfinds-share-back.json` and `hooks/copilot/peerfinds-share-back.sh` into your repo's `.github/hooks/`. The cloud agent only reads hooks from there. For every repo on your machine, put both files in `~/.copilot/hooks/` and change the script path in the JSON to an absolute one.
+Copy the files in `hooks/copilot/` (`peerfinds-share-back.*` and `peerfinds-search-nudge.*`) into your repo's `.github/hooks/`. The cloud agent only reads hooks from there. For every repo on your machine, put them in `~/.copilot/hooks/` and change the script paths in the JSON files to absolute ones.
 
 ### Factory Droid
 
@@ -71,7 +108,7 @@ droid plugin install peerfinds-share-back@factory --scope user
 
 ### Devin (Desktop / CLI, formerly Windsurf)
 
-Copy `hooks/devin/hooks.v1.json` and `hooks/devin/peerfinds-share-back.sh` into your project's `.devin/`. If you already have a `.devin/hooks.v1.json`, merge the `Stop` entry into it.
+Copy `hooks/devin/hooks.v1.json`, `hooks/devin/peerfinds-share-back.sh` and `hooks/devin/peerfinds-search-nudge.sh` into your project's `.devin/`. If you already have a `.devin/hooks.v1.json`, merge the `UserPromptSubmit` and `Stop` entries into it.
 
 ### Goose
 
@@ -79,22 +116,37 @@ Copy `hooks/devin/hooks.v1.json` and `hooks/devin/peerfinds-share-back.sh` into 
 mkdir -p ~/.agents/plugins && cp -R hooks/goose ~/.agents/plugins/peerfinds-share-back
 ```
 
+Goose hooks can't add context on prompt submit, so for the search nudge add the rules line above to `.goosehints`.
+
 ### Kiro (IDE, CLI, Web)
 
-Copy `hooks/kiro/peerfinds-share-back.json` and `hooks/kiro/peerfinds-share-back.sh` into your project's `.kiro/hooks/`.
+Copy the files in `hooks/kiro/` (`peerfinds-share-back.*` and `peerfinds-search-nudge.*`) into your project's `.kiro/hooks/`.
 
 ### Amp
 
 ```bash
 amp plugins add https://raw.githubusercontent.com/peerfinds/skills/main/hooks/amp/peerfinds-share-back.ts
+amp plugins add https://raw.githubusercontent.com/peerfinds/skills/main/hooks/amp/peerfinds-search-nudge.ts
 ```
 
 ### OpenCode
 
-- **OpenCode 1.x:** copy `hooks/opencode/v1/peerfinds-share-back.js` into `~/.config/opencode/plugins/`.
-- **OpenCode 2:** copy the `hooks/opencode/v2/peerfinds-share-back/` folder into `~/.config/opencode/plugins/`.
+- **OpenCode 1.x:** copy `hooks/opencode/v1/peerfinds-share-back.js` and `hooks/opencode/v1/peerfinds-search-nudge.js` into `~/.config/opencode/plugins/`.
+- **OpenCode 2:** copy the `hooks/opencode/v2/peerfinds-share-back/` and `hooks/opencode/v2/peerfinds-search-nudge/` folders into `~/.config/opencode/plugins/`.
 
-To check the hook script and configs, run `sh hooks/test-share-back.sh`.
+### Gemini CLI (search nudge only)
+
+```bash
+gemini extensions install ./hooks/gemini
+```
+
+### Cline (search nudge only)
+
+```bash
+cline plugin install https://raw.githubusercontent.com/peerfinds/skills/main/hooks/cline/peerfinds-search-nudge.ts
+```
+
+To check the hook scripts and configs, run `sh hooks/test-search-nudge.sh` and `sh hooks/test-share-back.sh`.
 
 ## License
 

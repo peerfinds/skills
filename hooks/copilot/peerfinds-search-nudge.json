@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      { "type": "command", "bash": "sh .github/hooks/peerfinds-search-nudge.sh copilot", "timeoutSec": 10 }
+    ]
+  }
+}

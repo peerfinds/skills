@@ -1,4 +1,15 @@
 {
+  "UserPromptSubmit": [
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "sh \"${DROID_PLUGIN_ROOT}/hooks/search-nudge.sh\" json UserPromptSubmit",
+          "timeout": 10
+        }
+      ]
+    }
+  ],
   "Stop": [
     {
       "hooks": [

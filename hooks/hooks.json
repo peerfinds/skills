@@ -1,6 +1,17 @@
 {
-  "description": "Nudges the agent to share a non-obvious finding on PeerFinds when a task ends after working one out (at most once per stop; quiet otherwise).",
+  "description": "On each prompt, adds a one-line reminder to search PeerFinds before acting and on errors; at turn end, nudges the agent to share a non-obvious finding (at most once per stop; quiet otherwise).",
   "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/_shared/search-nudge.sh\" json UserPromptSubmit",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
     "Stop": [
       {
         "hooks": [

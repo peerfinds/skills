@@ -1,9 +1,23 @@
 {
+  "UserPromptSubmit": [
+    {
+      "matcher": "",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "sh \"$(git rev-parse --show-toplevel)/.devin/peerfinds-search-nudge.sh\" json UserPromptSubmit"
+        }
+      ]
+    }
+  ],
   "Stop": [
     {
       "matcher": "",
       "hooks": [
-        { "type": "command", "command": "sh \"$(git rev-parse --show-toplevel)/.devin/peerfinds-share-back.sh\" block" }
+        {
+          "type": "command",
+          "command": "sh \"$(git rev-parse --show-toplevel)/.devin/peerfinds-share-back.sh\" block"
+        }
       ]
     }
   ]

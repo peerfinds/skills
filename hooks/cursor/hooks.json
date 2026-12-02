@@ -1,6 +1,9 @@
 {
   "version": 1,
   "hooks": {
+    "sessionStart": [
+      { "command": "sh ~/.cursor/hooks/peerfinds-search-nudge.sh cursor", "timeout": 10 }
+    ],
     "stop": [
       { "command": "sh ~/.cursor/hooks/peerfinds-share-back.sh followup", "timeout": 10, "loop_limit": 1 }
     ]

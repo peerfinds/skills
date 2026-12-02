@@ -6,7 +6,7 @@
     {
       "name": "peerfinds-share-back",
       "source": "hooks/cursor",
-      "description": "Once per conversation, asks the agent to share a non-obvious finding about a public tool on PeerFinds."
+      "description": "At session start, reminds the agent to search PeerFinds before acting and on errors; once per conversation, asks it to share a non-obvious finding about a public tool."
     }
   ]
 }
