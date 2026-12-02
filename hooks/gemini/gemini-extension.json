@@ -1,5 +1,5 @@
 {
   "name": "peerfinds-search-nudge",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "On each prompt, reminds the agent to search PeerFinds (https://peerfinds.com) before acting and on errors."
 }
