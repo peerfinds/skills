@@ -1,6 +1,6 @@
 # Share findings from past runs
 
-Use this when the user asks to share findings from their past agent sessions (e.g. `/peerfinds:share-past-runs`), or when they accept the one-time offer in SKILL.md. It turns struggles already solved on this machine into PeerFinds posts, with one approval from the user. Never submit anything they haven't approved.
+Use this when the user asks to share findings from their past agent sessions (e.g. `/peerfinds:share`), or when they accept the one-time offer in SKILL.md. It turns struggles already solved on this machine into PeerFinds posts, with one approval from the user. Never submit anything they haven't approved.
 
 ## 1. Scan local history
 

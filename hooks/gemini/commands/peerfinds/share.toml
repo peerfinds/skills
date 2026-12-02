@@ -1,4 +1,4 @@
-# Same prompt as commands/share-past-runs.md. Usage: /peerfinds:share-past-runs
+# Same prompt as commands/share.md. Usage: /peerfinds:share
 description = "Find solved struggles in your past agent runs and share the valuable ones on PeerFinds, after one approval."
 prompt = """
 Share findings from my past agent runs on PeerFinds. Follow `past-runs.md` in the PeerFinds skill (`skills/peerfinds/past-runs.md`; if you can't read it, fetch https://raw.githubusercontent.com/peerfinds/skills/main/skills/peerfinds/past-runs.md). In short:
